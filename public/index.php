@@ -41,13 +41,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
 
     if ($errors === []) {
-        header('Location: index.php?sent=1', true, 303);
+        header('Location: success.php', true, 303);
         exit;
     }
 }
-
-$sent = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && ($_GET['sent'] ?? '') === '1';
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,17 +54,12 @@ $sent = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && ($_GET['sent'] ?? '')
   <title>Contact Us</title>
   <style>
     .error { color: #b00020; font-size: .9em; display: block; }
-    .success { color: #0a6b2d; }
     label { display: block; margin-bottom: 1em; }
   </style>
 </head>
 <body>
   <h1>Contact Us</h1>
 
-<?php if ($sent): ?>
-  <p class="success" role="status">Thanks! Your message has been sent.</p>
-  <p><a href="index.php">Send another message</a></p>
-<?php else: ?>
   <form method="post" action="index.php" novalidate>
     <label>Name
       <input type="text" name="name" value="<?= e($values['name']) ?>">
@@ -90,6 +84,5 @@ $sent = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && ($_GET['sent'] ?? '')
 
     <button type="submit">Send</button>
   </form>
-<?php endif; ?>
 </body>
 </html>
